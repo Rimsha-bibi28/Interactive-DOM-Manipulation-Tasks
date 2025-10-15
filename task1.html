@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 1 - Paragraph Color Change</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Background */
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #f8cdda 0%, #1d2b64 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: #333;
+        overflow-x: hidden;
+        padding: 20px;
+      }
+
+      h1 {
+        color: #ffffff;
+        text-align: center;
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Card Container */
+      .container {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px 30px;
+        max-width: 700px;
+        width: 100%;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        transition: all 0.4s ease;
+      }
+
+      .container:hover {
+        transform: scale(1.02);
+      }
+
+      .myPara {
+        color: #f2f2f2;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        text-align: justify;
+        transition: color 0.6s ease, transform 0.4s ease;
+      }
+
+      .myPara:hover {
+        transform: translateX(10px);
+      }
+
+      /* Button */
+      button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 14px 35px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+        background: linear-gradient(135deg, #ff9966, #ff5e62);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(255, 94, 98, 0.4);
+      }
+
+      button:hover {
+        background: linear-gradient(135deg, #ff5e62, #ff9966);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 94, 98, 0.6);
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 40px;
+        color: #ffffff;
+        font-size: 15px;
+        text-align: center;
+        opacity: 0.9;
+      }
+
+      footer span {
+        font-weight: 600;
+        color: #ffd166;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 1.7rem;
+        }
+
+        .container {
+          padding: 25px 20px;
+        }
+
+        .myPara {
+          font-size: 16px;
+        }
+
+        button {
+          padding: 12px 28px;
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Interactive Color Transformation</h1>
+
+    <div class="container">
+      <p class="myPara">
+        Creativity blooms when colors and words blend in harmony. Each shade
+        tells a story, and every sentence paints emotion on a digital canvas.
+      </p>
+      <p class="myPara">
+        Design isn’t just how something looks — it’s how it feels. Beautiful
+        typography and subtle colors can make any webpage unforgettable.
+      </p>
+      <p class="myPara">
+        The power of simplicity and interactivity transforms the web into a
+        world full of energy, elegance, and inspiration.
+      </p>
+
+      <button onclick="changeColors()">Change Text Colors</button>
+    </div>
+
+    <footer>Crafted with by <span>RIMSHA</span> | JavaScript DOM Task 1</footer>
+
+    <script>
+      function changeColors() {
+        const paras = document.querySelectorAll(".myPara");
+
+        paras[0].style.color = "#00c9a7"; // Aqua Green
+        paras[1].style.color = "#ffd166"; // Soft Yellow
+        paras[2].style.color = "#ff6f61"; // Coral Pink
+      }
+    </script>
+  </body>
+</html>

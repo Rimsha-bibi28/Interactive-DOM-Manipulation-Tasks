@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 2 - Image Border Styles</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+        text-align: center;
+        letter-spacing: 1px;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .gallery {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        border-radius: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        padding: 40px;
+        max-width: 900px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 25px;
+        justify-items: center;
+        transition: all 0.4s ease;
+      }
+
+      .gallery:hover {
+        transform: scale(1.01);
+      }
+
+      .myImage {
+        width: 180px;
+        height: 180px;
+        border: 5px solid transparent;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        transition: all 0.4s ease;
+        object-fit: cover;
+      }
+
+      .myImage:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+      }
+
+      button {
+        margin-top: 40px;
+        padding: 14px 40px;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        letter-spacing: 0.5px;
+        box-shadow: 0 6px 15px rgba(255, 118, 148, 0.4);
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background: linear-gradient(135deg, #ff7eb3, #ff758c);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 118, 148, 0.5);
+      }
+
+      footer {
+        margin-top: 35px;
+        font-size: 15px;
+        text-align: center;
+        opacity: 0.9;
+      }
+
+      footer span {
+        color: #ffd166;
+        font-weight: 600;
+      }
+
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 1.8rem;
+        }
+
+        .gallery {
+          padding: 25px;
+        }
+
+        .myImage {
+          width: 150px;
+          height: 150px;
+        }
+
+        button {
+          padding: 12px 30px;
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Dynamic Image Border Styles</h1>
+
+    <div class="gallery">
+      <img
+        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=60"
+        class="myImage"
+        alt="Nature 1"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=60"
+        class="myImage"
+        alt="Nature 2"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=60"
+        class="myImage"
+        alt="Nature 3"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=600&q=60"
+        class="myImage"
+        alt="Nature 4"
+      />
+    </div>
+
+    <button onclick="changeBorders()">Change Borders</button>
+
+    <footer>Crafted with by <span>RIMSHA</span> | JavaScript DOM Task 2</footer>
+
+    <script>
+      function changeBorders() {
+        const imgs = document.querySelectorAll(".myImage");
+
+        imgs[0].style.border = "5px solid #ffd166"; // Solid yellow
+        imgs[1].style.border = "5px dotted #00c9a7"; // Dotted aqua
+        imgs[2].style.border = "5px dashed #ff6f61"; // Dashed coral
+        imgs[3].style.border = "5px double #a29bfe"; // Double purple
+      }
+    </script>
+  </body>
+</html>
